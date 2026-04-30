@@ -1,0 +1,67 @@
+name: "Pipeline 2 - Testes com IA"
+
+on:
+  push:
+    branches-ignore:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  testes-ia:
+    name: "Executar Testes Assistidos por IA"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: "Checkout do repositório"
+        uses: actions/checkout@v4
+
+      - name: "Configurar Node.js 20 (com cache npm)"
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: "Instalar dependências"
+        run: npm ci
+
+      - name: "Instalar browsers do Playwright"
+        run: npx playwright install --with-deps chromium
+
+      - name: "Executar testes assistidos por IA"
+        id: run_tests
+        run: npx playwright test e2e/ai_assisted.spec.ts --reporter=html,list
+
+      - name: "Status final"
+        if: always()
+        run: |
+          if [ "${{ steps.run_tests.outcome }}" = "success" ]; then
+            echo "========================================"
+            echo "           RESULTADO: PASSED            "
+            echo "========================================"
+          else
+            echo "========================================"
+            echo "           RESULTADO: FAILED            "
+            echo "========================================"
+            exit 1
+          fi
+
+      - name: "Upload do relatório HTML"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-testes-ia
+          path: playwright-report/
+          retention-days: 7
+
+      - name: "Upload de logs e traces de falha"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artefatos-testes-ia
+          path: test-results/
+          retention-days: 7

@@ -1,0 +1,16 @@
+{
+  "name": "saucedemo-playwright-ci",
+  "version": "1.0.0",
+  "description": "Testes E2E com Playwright + TypeScript para atividade de CI/CD e IA",
+  "scripts": {
+    "test": "playwright test",
+    "test:manual": "playwright test e2e/manual.spec.ts",
+    "test:ai": "playwright test e2e/ai_assisted.spec.ts",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

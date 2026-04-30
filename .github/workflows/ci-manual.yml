@@ -30,7 +30,7 @@ jobs:
         run: npm ci
 
       - name: "Instalar browsers do Playwright"
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps
 
       - name: "Executar testes manuais"
         id: run_tests

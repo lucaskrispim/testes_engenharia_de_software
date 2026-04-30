@@ -25,8 +25,8 @@ test.describe('Testes com IA - Seletores Modernos e Acessíveis', () => {
     // getByRole: localiza o botão pelo papel ARIA — sobrevive a trocas de id ou classe
     await page.getByRole('button', { name: 'Login' }).click();
 
-    // Asserção semântica: verifica o título da página de inventário
-    await expect(page.getByRole('heading', { name: 'Products' })).toBeVisible();
+    // getByTestId: o SauceDemo expõe data-test="title" no span do título — mais confiável que role
+    await expect(page.getByTestId('title')).toHaveText('Products');
     await expect(page).toHaveURL(`${BASE_URL}/inventory.html`);
   });
 
@@ -36,7 +36,7 @@ test.describe('Testes com IA - Seletores Modernos e Acessíveis', () => {
     await page.getByPlaceholder('Username').fill('standard_user');
     await page.getByPlaceholder('Password').fill('secret_sauce');
     await page.getByRole('button', { name: 'Login' }).click();
-    await expect(page.getByRole('heading', { name: 'Products' })).toBeVisible();
+    await expect(page.getByTestId('title')).toHaveText('Products');
 
     // Verifica ausência do badge antes da ação
     await expect(page.getByTestId('shopping-cart-badge')).not.toBeVisible();
